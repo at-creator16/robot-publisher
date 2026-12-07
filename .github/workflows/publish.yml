@@ -1,0 +1,59 @@
+name: Publish
+# Hourly check. Posts each channel's next approved (merged) episode when its schedule in channels.json says it is due.
+# Public reference copy: in the owner's private repo this runs hourly ("cron: 7 * * * *").
+# Here it is manual-only so it never runs on its own.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "tre or bip (optional): post now, ignoring the schedule", required: false}
+      episode: {description: "channel/slug (optional)", required: false}
+      dry_run: {description: "render only, do not upload", type: boolean, default: true}
+      youtube_test: {description: "private TEST upload to YouTube (records nothing)", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency: {group: publish, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN_TRE: ${{ secrets.YT_REFRESH_TOKEN_TRE }}
+      YT_REFRESH_TOKEN_BIP: ${{ secrets.YT_REFRESH_TOKEN_BIP }}
+      IG_USER_ID_TRE: ${{ secrets.IG_USER_ID_TRE }}
+      IG_TOKEN_TRE: ${{ secrets.IG_TOKEN_TRE }}
+      IG_USER_ID_BIP: ${{ secrets.IG_USER_ID_BIP }}
+      IG_TOKEN_BIP: ${{ secrets.IG_TOKEN_BIP }}
+      S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_KEY_ID: ${{ secrets.S3_KEY_ID }}
+      S3_SECRET: ${{ secrets.S3_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything due?
+        id: due
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import sys; sys.path.insert(0, "publisher")
+          import common as C, publish as P
+          chans, _ = C.channels(); st = C.load_state()
+          manual = "${{ github.event_name }}" == "workflow_dispatch"
+          print("go=" + ("true" if manual or any(C.due(c, st) and P.enabled_platforms(c) for c in chans.values()) else "false"))
+          PY
+      - if: steps.due.outputs.go == 'true'
+        uses: ./.github/actions/setup
+      - if: steps.due.outputs.go == 'true'
+        name: Publish
+        run: |
+          args="--models models --out out"
+          [ -n "${{ inputs.channel }}" ] && args="$args --channel ${{ inputs.channel }} --now"
+          [ -n "${{ inputs.episode }}" ] && args="$args --episode ${{ inputs.episode }} --now"
+          if [ "${{ inputs.youtube_test }}" = "true" ]; then args="$args --youtube-test"
+          elif [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
+          python publisher/publish.py $args
+      - if: always() && steps.due.outputs.go == 'true'
+        name: Save publish state
+        run: |
+          git config user.name "robot-publisher"; git config user.email "robot-publisher@users.noreply.github.com"
+          git add state/ && git diff --cached --quiet || (git commit -m "publish: update state" && git pull --rebase && git push)
