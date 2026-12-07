@@ -1,0 +1,30 @@
+{
+  "tre": {
+    "name": "Tiny Robot Explains",
+    "handle": "@tinyrobotexplains",
+    "voice": "am_michael",
+    "speed": 1.08,
+    "outro_tagline": "HOW STUFF WORKS",
+    "outro_line": "Follow for more on how everyday stuff works.",
+    "hashtags": ["#howitworks", "#science", "#explained", "#shorts"],
+    "schedule": {"days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "time": "18:00"},
+    "youtube": {"mode": "manual", "category_id": "27", "secret": "YT_REFRESH_TOKEN_TRE"},
+    "instagram": {"enabled": true, "token_secret": "IG_TOKEN_TRE", "user_id_secret": "IG_USER_ID_TRE"}
+  },
+  "bip": {
+    "name": "Biotech in Pixels",
+    "handle": "@biotechinpixels",
+    "voice": "af_heart",
+    "speed": 1.05,
+    "outro_tagline": "LIFE SCIENCE, MADE SIMPLE",
+    "outro_line": "Follow for more life science, made simple.",
+    "hashtags": ["#biotech", "#biology", "#science", "#lifescience", "#shorts"],
+    "schedule": {"days": ["Tue", "Thu", "Sat"], "time": "18:00"},
+    "youtube": {"mode": "manual", "category_id": "28", "secret": "YT_REFRESH_TOKEN_BIP"},
+    "instagram": {"enabled": true, "token_secret": "IG_TOKEN_BIP", "user_id_secret": "IG_USER_ID_BIP"}
+  },
+  "_settings": {
+    "timezone": "UTC",
+    "notes": "youtube.mode: 'manual' until the Google API audit passes (API uploads stay private forever before that), then 'api'. Times are in settings.timezone (IANA name, e.g. Asia/Kolkata)."
+  }
+}

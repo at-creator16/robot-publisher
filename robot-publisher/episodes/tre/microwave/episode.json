@@ -1,0 +1,94 @@
+{
+ "slug": "microwave",
+ "channel": "tre",
+ "title": "HOW MICROWAVES WORK",
+ "music": {
+  "bpm": 112,
+  "seed": 1
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "narration": [
+    "Your microwave makes water flip back and forth two point four billion times every second.",
+    "Here's how."
+   ],
+   "captions": [
+    "Your microwave makes water flip back and forth 2.4 billion times every second.",
+    "Here's how."
+   ]
+  },
+  {
+   "type": "magnetron",
+   "narration": [
+    "Inside, a part called a magnetron turns electricity into invisible microwaves, a kind of radio wave."
+   ]
+  },
+  {
+   "type": "bounce",
+   "narration": [
+    "The metal walls act like mirrors, bouncing those waves all around your food."
+   ]
+  },
+  {
+   "type": "water",
+   "narration": [
+    "Water molecules are like tiny magnets, with a positive end and a negative end.",
+    "Every time the wave flips, they spin to line up.",
+    "Billions of times a second."
+   ]
+  },
+  {
+   "type": "heat",
+   "narration": [
+    "All that spinning makes them jostle their neighbors, and that jostling is heat."
+   ]
+  },
+  {
+   "type": "outside_in",
+   "narration": [
+    "And no, it doesn't cook from the inside out.",
+    "The waves only reach about an inch deep.",
+    "The center warms up slowly, from the outside in."
+   ]
+  },
+  {
+   "type": "turntable",
+   "narration": [
+    "The waves also make hot and cold spots, so the plate spins to even things out."
+   ]
+  },
+  {
+   "type": "door",
+   "narration": [
+    "And the door's metal mesh has holes way smaller than the waves, so light gets out, but microwaves don't."
+   ]
+  },
+  {
+   "type": "outro",
+   "narration": [
+    "Follow for more on how everyday stuff works."
+   ]
+  }
+ ],
+ "publish": {
+  "youtube": {
+   "title": "How does a microwave actually heat food? #shorts",
+   "description": "Your microwave flips water molecules 2.4 billion times a second. Here's how a magnetron, metal walls and a spinning plate turn that into hot food, and why it doesn't cook from the inside out.\n\n#howitworks #science #microwave #shorts",
+   "tags": [
+    "microwave",
+    "how it works",
+    "science",
+    "physics",
+    "magnetron",
+    "explained"
+   ]
+  },
+  "instagram": {
+   "caption": "Your microwave flips water 2.4 BILLION times a second 🤯 Here's how it actually heats your food.\n\nSend this to the friend who still thinks it cooks from the inside out.\n\n#howitworks #science #microwave #physics #explained"
+  }
+ },
+ "sources": [
+  "https://en.wikipedia.org/wiki/Microwave_oven"
+ ]
+}
